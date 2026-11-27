@@ -61,7 +61,7 @@ const CRM = (() => {
   };
   const money = (n, dp = 2) => (n === null || n === undefined ? '—' : `$${Number(n).toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp })}`);
   const pct = (r) => `${Math.round(Number(r || 0) * 1000) / 10}%`;
-  const STAGE = { new: 'New', contacted: 'Contacted', working: 'Working', signed: 'Signed', lost: 'Lost' };
+  const STAGE = { new: 'New', attempted: 'Tried to contact', contacted: 'Contacted', working: 'Working', signed: 'Signed', lost: 'Lost' };
   const stageBadge = (s) => `<span class="badge ${esc(s)}">${STAGE[s] || esc(s)}</span>`;
   const CAT = { automotive: 'Automotive', powersport: 'Powersport', rv_marine: 'RV/Marine' };
   const cats = (csv) => String(csv || '').split(',').filter(Boolean).map((c) => CAT[c] || c).join(', ');

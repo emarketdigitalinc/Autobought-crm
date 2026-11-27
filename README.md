@@ -14,10 +14,10 @@ Meta Instant Form ─┐                     ┌─ text + email Mike (Twilio / 
 autobought.ca/     │   (stored    │      └─ "I'm shopping for a vehicle"
 dealers (Jotform) ─┘    first)    │          └─► lead bank consumer funnel
                                   ▼
-          New ─► Contacted ─► Working ─► Signed ─► lead bank: dealer, contracts,
-                    │            │          │       portal login, welcome email
-                    └── Lost (reason)       └─► Meta CAPI "Signed"
-                                 └─► Meta CAPI "Working"
+   New ─► Tried to contact ─► Contacted ─► Working ─► Signed ─► lead bank: dealer, contracts,
+                                  │            │          │       portal login, welcome email
+                                  └── Lost (reason)       └─► Meta CAPI "Signed"
+                                               └─► Meta CAPI "Working"
 ```
 
 ## Screens
@@ -63,10 +63,12 @@ Jotform retries of the same submission are recognised and ignored.
 gets a text and an email the moment a lead lands: name, dealership, city, role,
 phone, a tap-to-call link and a link to the lead. First contact is recorded
 the first time a call, text or email is logged (tapping Call logs one), or when
-the lead is moved to Contacted / Working / Signed. Minutes are measured from
+the lead is moved to Tried to contact / Contacted / Working / Signed. Logging a
+call, text or email on a New lead moves it to Tried to contact; move it on to
+Contacted once you've actually reached them. Minutes are measured from
 when the person submitted.
 
-**3. Pipeline.** New, Contacted, Working, Signed, Lost. **Signed is final**: a signed lead can't be moved to another stage (they've signed and paid). If a dealer pauses or leaves, change the deal's status instead, which affects billing and the coverage map. Lost requires one of:
+**3. Pipeline.** New, Tried to contact, Contacted, Working, Signed, Lost. **Signed is final**: a signed lead can't be moved to another stage (they've signed and paid). If a dealer pauses or leaves, change the deal's status instead, which affects billing and the coverage map. Lost requires one of:
 Not a dealer, Wrong person, Not interested, Went with competitor, No response,
 Other (Other needs a note). Every change, note, call and system event is in the
 lead's activity log.

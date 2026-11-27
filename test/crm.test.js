@@ -336,10 +336,10 @@ test('Lost needs a reason from the list; Other needs a note', async () => {
   assert.equal(r.json.lead.first_contact_at, null, 'losing a lead is not contacting it');
 });
 
-test('logging a call records first contact and moves New to Contacted', async () => {
+test('logging a call records first contact and moves New to Tried to contact', async () => {
   const r = await http(`/api/leads/${landingLeadId}/activities`, { method: 'POST', body: { type: 'call', body: 'Left voicemail' } });
   assert.equal(r.status, 201);
-  assert.equal(r.json.lead.stage, 'contacted');
+  assert.equal(r.json.lead.stage, 'attempted');
   assert.ok(r.json.lead.first_contact_at);
   const note = await http(`/api/leads/${landingLeadId}/activities`, { method: 'POST', body: { type: 'note', body: 'Wants 30/mo, used inventory' } });
   assert.equal(note.status, 201);
@@ -347,7 +347,7 @@ test('logging a call records first contact and moves New to Contacted', async ()
   assert.ok(detail.json.activities.some((a) => a.type === 'note' && a.body === 'Wants 30/mo, used inventory'));
   assert.ok(detail.json.activities.some((a) => a.type === 'stage'));
   assert.equal(typeof detail.json.lead.minutes_to_first_contact, 'number');
-  const list = await http('/api/leads?stage=contacted');
+  const list = await http('/api/leads?stage=attempted');
   assert.equal(list.json.leads.length, 1);
   assert.equal(typeof list.json.average_minutes_to_first_contact, 'number');
 });

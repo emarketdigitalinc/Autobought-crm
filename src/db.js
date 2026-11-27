@@ -18,8 +18,8 @@ db.pragma('foreign_keys = ON');
 
 // --- Vocabulary ----------------------------------------------------------
 
-const STAGES = ['new', 'contacted', 'working', 'signed', 'lost'];
-const STAGE_LABELS = { new: 'New', contacted: 'Contacted', working: 'Working', signed: 'Signed', lost: 'Lost' };
+const STAGES = ['new', 'attempted', 'contacted', 'working', 'signed', 'lost'];
+const STAGE_LABELS = { new: 'New', attempted: 'Tried to contact', contacted: 'Contacted', working: 'Working', signed: 'Signed', lost: 'Lost' };
 
 const LOST_REASONS = [
   'Not a dealer',

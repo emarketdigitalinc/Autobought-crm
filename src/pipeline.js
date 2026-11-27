@@ -1,4 +1,4 @@
-// pipeline.js - moving a lead through New -> Contacted -> Working -> Signed / Lost,
+// pipeline.js - moving a lead through New -> Tried to contact -> Contacted -> Working -> Signed / Lost,
 // and the speed-to-lead clock.
 
 const { db, nowISO, logActivity, STAGES, STAGE_LABELS, LOST_REASONS, CONTACT_ACTIVITY } = require('./db');
@@ -31,7 +31,8 @@ function formatMinutes(m) {
 }
 
 // A call, text, email or note. Contact types start the speed-to-lead clock;
-// a call or text from New also moves the lead to Contacted.
+// a call, text or email from New also moves the lead to Tried to contact (the
+// rep moves it on to Contacted once they actually reach the person).
 function addActivity(leadId, { type, body }, actor) {
   const lead = getLead(leadId);
   if (!lead) return { error: 'Lead not found.' };
@@ -43,7 +44,7 @@ function addActivity(leadId, { type, body }, actor) {
   logActivity(lead.id, type, label ? `${label}${text ? `: ${text}` : '.'}` : text, actor && actor.id);
   if (CONTACT_ACTIVITY.includes(type)) {
     markFirstContact(lead);
-    if (lead.stage === 'new') setStageRow(lead, 'contacted', actor, null);
+    if (lead.stage === 'new') setStageRow(lead, 'attempted', actor, null);
   }
   return { lead: getLead(lead.id) };
 }
